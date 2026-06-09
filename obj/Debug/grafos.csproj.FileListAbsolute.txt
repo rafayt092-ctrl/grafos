@@ -1,0 +1,8 @@
+C:\Users\UPN\Desktop\GRUPO 11\grafos\grafos\bin\Debug\grafos.exe.config
+C:\Users\UPN\Desktop\GRUPO 11\grafos\grafos\bin\Debug\grafos.exe
+C:\Users\UPN\Desktop\GRUPO 11\grafos\grafos\bin\Debug\grafos.pdb
+C:\Users\UPN\Desktop\GRUPO 11\grafos\grafos\obj\Debug\grafos.csproj.AssemblyReference.cache
+C:\Users\UPN\Desktop\GRUPO 11\grafos\grafos\obj\Debug\grafos.csproj.CoreCompileInputs.cache
+C:\Users\UPN\Desktop\GRUPO 11\grafos\grafos\obj\Debug\grafos.exe
+C:\Users\UPN\Desktop\GRUPO 11\grafos\grafos\obj\Debug\grafos.pdb
+C:\Users\UPN\Desktop\GRUPO 11\grafos\grafos\obj\Debug\grafos.exe.config
