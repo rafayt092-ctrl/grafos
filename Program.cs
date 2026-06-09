@@ -19,7 +19,7 @@ namespace grafos
                 Console.WriteLine("    REPRESENTACION DE GRAFOS - SEMANA 12");
                 Console.WriteLine("=============================================");
                 Console.WriteLine("  1 - Agregar Vertice");
-                Console.WriteLine("  2 - Conectar Vertices (Dirigido Ponderado)");
+                Console.WriteLine("  2 - Conectar Vertices (No Dirigido Ponderado)");
                 Console.WriteLine("  3 - Mostrar Lista de Adyacencia");
                 Console.WriteLine("  4 - Buscar Camino mas corto (Dijkstra)");
                 Console.WriteLine("  5 - Precargar Grafo del PDF (Semana 12)");
@@ -47,7 +47,7 @@ namespace grafos
                         break;
 
                     case 2:
-                        Console.WriteLine("\n-- CONECTAR VERTICES (ARISTA DIRIGIDA PONDERADA) --");
+                        Console.WriteLine("\n-- CONECTAR VERTICES (ARISTA BIDIRECCIONAL PONDERADA) --");
                         Console.Write("Vertice de Origen : ");
                         string origen = Console.ReadLine()?.Trim() ?? "";
                         Console.Write("Vertice de Destino: ");

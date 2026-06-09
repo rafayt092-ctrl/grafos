@@ -48,6 +48,34 @@ namespace grafos
             return -1;
         }
 
+        private void InsertarArista(int idxOrigen, string destino, int peso)
+        {
+            Arista nuevaArista = new Arista(destino, peso);
+            if (listas[idxOrigen] == null)
+            {
+                listas[idxOrigen] = nuevaArista;
+            }
+            else
+            {
+                Arista actual = listas[idxOrigen];
+                while (actual.Siguiente != null)
+                {
+                    if (actual.Destino.ToLower() == destino.ToLower())
+                    {
+                        actual.Peso = peso;
+                        return;
+                    }
+                    actual = actual.Siguiente;
+                }
+                if (actual.Destino.ToLower() == destino.ToLower())
+                {
+                    actual.Peso = peso;
+                    return;
+                }
+                actual.Siguiente = nuevaArista;
+            }
+        }
+
         public bool Conectar(string origen, string destino, int peso)
         {
             int idxOrigen = BuscarIndice(origen);
@@ -67,33 +95,11 @@ namespace grafos
                 Console.WriteLine("  Error: No se permiten bucles de un vertice hacia si mismo.");
                 return false;
             }
-            Arista nuevaArista = new Arista(destino, peso);
-            if (listas[idxOrigen] == null)
-            {
-                listas[idxOrigen] = nuevaArista;
-            }
-            else
-            {
-                Arista actual = listas[idxOrigen];
-                while (actual.Siguiente != null)
-                {
-                    if (actual.Destino.ToLower() == destino.ToLower())
-                    {
-                        actual.Peso = peso;
-                        Console.WriteLine($"  Info: Conexion actualizada: {origen} -> {destino} con peso {peso}");
-                        return true;
-                    }
-                    actual = actual.Siguiente;
-                }
-                if (actual.Destino.ToLower() == destino.ToLower())
-                {
-                    actual.Peso = peso;
-                    Console.WriteLine($"  Info: Conexion actualizada: {origen} -> {destino} con peso {peso}");
-                    return true;
-                }
-                actual.Siguiente = nuevaArista;
-            }
-            Console.WriteLine($"  Conexion exitosa: {origen} -> {destino} con peso {peso}");
+
+            InsertarArista(idxOrigen, destino, peso);
+            InsertarArista(idxDestino, origen, peso);
+
+            Console.WriteLine($"  Conexion exitosa: {origen} <-> {destino} con peso {peso}");
             return true;
         }
 
@@ -104,7 +110,7 @@ namespace grafos
                 Console.WriteLine("  El grafo esta completamente vacio.");
                 return;
             }
-            Console.WriteLine("\n=== LISTAS DE ADYACENCIA DEL GRAFO DIRIGIDO PONDERADO ===");
+            Console.WriteLine("\n=== LISTAS DE ADYACENCIA DEL GRAFO NO DIRIGIDO PONDERADO ===");
             for (int i = 0; i < cantVertices; i++)
             {
                 Console.Write($"  Vertice {vertices[i]}");
@@ -115,7 +121,7 @@ namespace grafos
                 }
                 while (actual != null)
                 {
-                    Console.Write($" ---> {actual.Destino} (peso {actual.Peso})");
+                    Console.Write($" <---> {actual.Destino} (peso {actual.Peso})");
                     actual = actual.Siguiente;
                 }
                 Console.WriteLine();
@@ -141,7 +147,7 @@ namespace grafos
             Conectar("C", "D", 2);
             Conectar("D", "B", 4);
             Conectar("E", "D", 3);
-            Console.WriteLine("\n  Exito: Grafo de la imagen cargado correctamente.");
+            Console.WriteLine("\n  Exito: Grafo de prueba precargado correctamente.");
         }
 
         public void Dijkstra(string origen, string destino)
